@@ -103,4 +103,5 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <script>
 (function(){var c=document.getElementById('count'),p=c.dataset.target.split('-'),t=Date.UTC(+p[0],p[1]-1,+p[2]),n=new Date(),k=Math.round((t-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(k>0){document.getElementById('days').textContent=k;document.getElementById('lbl').textContent=k===1?c.dataset.left.replace(/^days /,'day '):c.dataset.left;}else{c.classList.add('past');document.getElementById('lbl').textContent=c.dataset.past;}})();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c0ea99135d94591b0f89f39802aa6bb"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
