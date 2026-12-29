@@ -129,6 +129,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 .reads{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.reads a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}.reads a:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(13,35,82,.08)}.reads a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.reads h3{font-size:17px;line-height:1.3;margin:0;font-weight:700}.reads p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
 @media (max-width:960px){.reads{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.reads{grid-template-columns:1fr}}
+.check{padding-bottom:32px}.checker{max-width:640px}.checker label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.checker .row{display:flex;gap:12px}.checker input{flex:1 1 auto;min-width:0;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-family:inherit;font-size:16px;line-height:1;color:var(--ink);background:#fff}.checker input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}.checker input[aria-invalid=true]{border-color:#c62828}.checker .btn{height:48px;border:0;cursor:pointer;font-family:inherit}.checker .btn[disabled]{opacity:.6;cursor:default;transform:none}.checker .err{margin:8px 0 0;color:#c62828;font-size:14px}.check-note{margin:16px 0 0;color:var(--muted);font-size:14px}.check-note a{color:var(--blue);white-space:nowrap}.result{margin-top:24px;max-width:880px}.result h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:700;overflow-wrap:anywhere}.result>p{margin:0 0 16px;color:var(--muted);font-size:15px}.hosts{list-style:none;margin:0 0 24px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.hosts li{padding:10px 16px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}.hosts li+li{border-top:1px solid var(--line)}.hosts .n{color:var(--muted)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}.choice{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}.choice h4{margin:0;font-size:17px;line-height:1.3}.choice p{margin:0 0 8px;color:var(--muted);font-size:15px;line-height:1.55}.choice .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:760px){.choices{grid-template-columns:1fr}}
+@media (max-width:520px){.checker .row{flex-direction:column}.checker .btn{justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
 .brand,.btn.sm{white-space:nowrap}
@@ -145,6 +148,16 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <div class="count" id="count" data-target="2027-03-01" data-left="days left until March 1, 2027" data-past="Shopify stopped injecting script tags on March 1, 2027."><div class="num" id="days">Mar 1</div><div class="lbl" id="lbl">2027: Shopify stops injecting script tags</div></div>
 </div></div>
 <div class="proof"><div class="wrap"><span>Open-source migration tools I've published:</span> <a href="https://github.com/DmitruNS/openai-model-sunset">openai-model-sunset</a> <a href="https://github.com/DmitruNS/shopify-scripttag-check">shopify-scripttag-check</a> <a href="https://github.com/DmitruNS/lemonsqueezy-export">lemonsqueezy-export</a> <a href="https://github.com/DmitruNS/hubspot-serverless-migrate">hubspot-serverless-migrate</a></div></div>
+<section class="check" id="check"><div class="wrap">
+<h2>Check a store</h2>
+<form class="checker" id="checker" novalidate>
+<label for="store">Store address</label>
+<div class="row"><input id="store" name="store" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="your-store.com" aria-describedby="store-err"><button class="btn" type="submit" id="check-btn">Check store</button></div>
+<p class="err" id="store-err" hidden>Enter a store address, like your-store.com.</p>
+</form>
+<div class="result" id="result" aria-live="polite" hidden></div>
+<p class="check-note">Reads the store&#x27;s public home page. Answers are cached for 10 minutes; requests from your address are counted for one minute to stop abuse. Nothing else is kept. <a href="https://github.com/DmitruNS/crewzo-check">Source code</a></p>
+</div></section>
 <section><div class="wrap">
 <h2>Pick what you need</h2>
 <div class="tiers">
@@ -179,6 +192,45 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <footer><div class="wrap"><span>Crewzo by Dmitrii Voroshilov</span><nav><a href="https://github.com/DmitruNS">GitHub</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav></div></footer>
 <script>
 (function(){var c=document.getElementById('count'),p=c.dataset.target.split('-'),t=Date.UTC(+p[0],p[1]-1,+p[2]),n=new Date(),k=Math.round((t-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(k>0){document.getElementById('days').textContent=k;document.getElementById('lbl').textContent=k===1?c.dataset.left.replace(/^days /,'day '):c.dataset.left;}else{c.classList.add('past');document.getElementById('lbl').textContent=c.dataset.past;}})();
+</script>
+<script>
+(function(){
+var API='https://crewzo-check.voroshilovdo.workers.dev/check';
+var MAIL='mailto:support@crewzo.dev';
+var form=document.getElementById('checker'),input=document.getElementById('store'),btn=document.getElementById('check-btn'),err=document.getElementById('store-err'),out=document.getElementById('result');
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function mail(subject,lines){return MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n')+'\n');}
+function choice(title,text,label,href){var c=el('div','choice');c.appendChild(el('h4',null,title));c.appendChild(el('p',null,text));var a=el('a','btn',label);a.href=href;c.appendChild(a);return c;}
+function show(title,text,extra){out.replaceChildren(el('h3',null,title));if(text)out.appendChild(el('p',null,text));(extra||[]).forEach(function(x){out.appendChild(x);});out.hidden=false;}
+function render(d){
+ var host=d.store||'';
+ if(d.status==='ok'&&d.script_tags&&d.script_tags.length){
+  var seen={},order=[];d.script_tags.forEach(function(t){if(!seen[t.host]){seen[t.host]=0;order.push(t.host);}seen[t.host]++;});
+  var n=d.script_tags.length,ul=el('ul','hosts');
+  order.forEach(function(h){var li=el('li',null,h);if(seen[h]>1)li.appendChild(el('span','n',' ('+seen[h]+')'));ul.appendChild(li);});
+  var lines=['Store: '+host,'Script tags found:'].concat(order.map(function(h){return '- '+h;}));
+  var ch=el('div','choices');
+  ch.appendChild(choice('This is my app','Move it to an app embed block: $299, up to three script tags $599. After an audit, the $49 counts toward its price.','Ask for the move',mail('Script tag move',lines.concat(['My app:']))));
+  ch.appendChild(choice('I own the store','Audit for $49: which app each script tag belongs to, and what to do about it.','Ask for the audit ($49)',mail('Script tag audit',lines)));
+  show(n+(n===1?' script tag on ':' script tags on ')+host,'These stop loading on March 1, 2027.',[ul,ch]);
+ }else if(d.status==='ok'){show('No script tags on '+host,'Nothing on its home page stops loading on March 1, 2027.');}
+ else if(d.status==='password_protected'){var c=el('div','choices');c.appendChild(choice('I own the store','Audit for $49: I check it with access you give me.','Ask for the audit ($49)',mail('Script tag audit',['Store: '+host,'The store is password-protected.'])));show(host+' is password-protected','It can\u0027t be checked from outside. Enter the password in your browser and search the page source for asyncLoad, or ask for the audit.',[c]);}
+ else if(d.status==='not_shopify'){var fh=d.final_host||host;if(fh!==host){show('Couldn\u0027t check '+host,'Its home page is at '+fh+', which isn\u0027t served by a Shopify online store, so this check can\u0027t read it.');}else{show(host+' doesn\u0027t look like a Shopify store','Check the address and try again.');}}
+ else if(d.status==='unreachable'){show('Couldn\u0027t load '+host,'Check the address and try again.');}
+ else if(d.status==='rate_limited'){show('Too many checks in a minute','Try again in a minute.');}
+ else{show('The check didn\u0027t run','Try again in a moment.');}
+}
+function invalid(on){input.setAttribute('aria-invalid',on?'true':'false');err.hidden=!on;}
+input.addEventListener('input',function(){if(!err.hidden)invalid(false);});
+form.addEventListener('submit',function(e){
+ e.preventDefault();var v=input.value.trim();if(!v){invalid(true);input.focus();return;}
+ invalid(false);btn.disabled=true;btn.textContent='Checking';
+ var opt=window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(25000)}:{};
+ fetch(API+'?store='+encodeURIComponent(v),opt).then(function(r){return r.json().catch(function(){return {status:'error'};});}).then(function(d){
+  if(d.status==='invalid_store'){out.hidden=true;invalid(true);input.focus();return;}render(d);
+ }).catch(function(){render({status:'error'});}).finally(function(){btn.disabled=false;btn.textContent='Check store';});
+});
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c0ea99135d94591b0f89f39802aa6bb"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
