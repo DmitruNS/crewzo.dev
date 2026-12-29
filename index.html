@@ -94,7 +94,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .hero .wrap.home{display:block;padding-top:72px;padding-bottom:88px}.home h1{color:#fff;margin:0 0 16px}.home .lede{max-width:760px;margin:0}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.door{text-decoration:none;color:inherit}.door h3{font-size:19px}.door h3 span{color:var(--blue)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doors .tier p.price{margin:auto 0 0;padding-top:14px}.door{text-decoration:none;color:inherit}.door h3{font-size:19px}.door h3 span{color:var(--blue)}
 .door:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (max-width:960px){.doors{grid-template-columns:1fr}}.more{margin:24px 0 0;font-weight:600}.more a{color:var(--blue);text-decoration:none}.more a:hover{text-decoration:underline}.more a:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
 .brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
@@ -104,9 +105,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a></div></header>
 <div class="hero"><div class="wrap home"><h1>Crewzo: audits and migrations before a platform shuts down</h1><p class="lede">Audit: $49 per platform, delivered within the time stated on its page, or a full refund.</p></div></div>
 <section><div class="wrap"><div class="doors">
-<a class="tier door" href="scripttags/"><h3>Your script tags stop running on March 1, 2027&nbsp;<span aria-hidden="true">&rarr;</span></h3><p class="price">$49 audit</p><p>On March 1, 2027 Shopify stops injecting script tags into online store pages. Whatever a store still loads that way stops running that day: review widgets, chat bubbles, tracking, upsell pop-ups. Report within 5 days of getting access.</p></a>
-<a class="tier door" href="keys/"><h3>Keep your license keys working after Lemon Squeezy&nbsp;<span aria-hidden="true">&rarr;</span></h3><p class="price">$49 audit</p><p>Lemon Squeezy stops processing transactions, including subscription renewals, on March 31, 2027. Lemon Squeezy&#x27;s migration docs say Managed Payments doesn&#x27;t deliver files, links or license keys. If your app checks keys against the Lemon Squeezy license API, it needs another key server before the shutdown. Report within 48 hours of your audit.json.</p></a>
-<a class="tier door" href="sunset/"><h3>Your code may call a model that shuts down in January&nbsp;<span aria-hidden="true">&rarr;</span></h3><p class="price">$49 audit</p><p>OpenAI shuts down 42 model IDs and one endpoint between January 6 and June 1, 2027. After the date, calls to them stop working. Report within 5 days of getting access.</p></a>
+<a class="tier door" href="scripttags/"><h3>Your script tags stop running on March 1, 2027&nbsp;<span aria-hidden="true">&rarr;</span></h3><p>On March 1, 2027 Shopify stops injecting script tags into online store pages. Whatever a store still loads that way stops running that day: review widgets, chat bubbles, tracking, upsell pop-ups. Report within 5 days of getting access.</p><p class="price">$49 audit</p></a>
+<a class="tier door" href="keys/"><h3>Keep your license keys working after Lemon Squeezy&nbsp;<span aria-hidden="true">&rarr;</span></h3><p>Lemon Squeezy stops processing transactions, including subscription renewals, on March 31, 2027. Lemon Squeezy&#x27;s migration docs say Managed Payments doesn&#x27;t deliver files, links or license keys. If your app checks keys against the Lemon Squeezy license API, it needs another key server before the shutdown. Report within 48 hours of your audit.json.</p><p class="price">$49 audit</p></a>
+<a class="tier door" href="sunset/"><h3>Your code may call a model that shuts down in January&nbsp;<span aria-hidden="true">&rarr;</span></h3><p>OpenAI shuts down 42 model IDs and one endpoint between January 6 and June 1, 2027. After the date, calls to them stop working. Report within 5 days of getting access.</p><p class="price">$49 audit</p></a>
 </div></div></section>
 <section class="alt" id="whop"><div class="wrap"><h2>Products on Whop</h2><div class="tiers">
 <a class="tier door" href="/go/setupsprint/site/"><h3>SetupSprint&nbsp;<span aria-hidden="true">&rarr;</span></h3><p class="price">From $79</p><p>Paid Discord community setup: store, server, paid roles and rules, checked with a test purchase.</p></a>
