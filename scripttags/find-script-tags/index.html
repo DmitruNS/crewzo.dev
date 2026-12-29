@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to find the script tags a Shopify store loads | Crewzo</title><meta name="description" content="Two ways to see which script tags a Shopify store still loads before March 1, 2027: the scriptTags query for app developers, the page source for anyone.">
+<title>Find the script tags a Shopify store loads | Crewzo</title><meta name="description" content="Two ways to see which script tags a Shopify store still loads before March 1, 2027: the scriptTags query for app developers, the page source for anyone.">
 <link rel="canonical" href="https://crewzo.dev/scripttags/find-script-tags/"><meta property="og:site_name" content="Crewzo"><meta property="og:image" content="https://crewzo.dev/og/scripttags-find-script-tags.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="How to find the script tags a Shopify store loads"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -150,7 +150,7 @@ list of script URLs, in this shape:</p>
 script tag. To see the list yourself, open the store's home page, view
 the page source and search for <code>asyncLoad</code>, or from a
 terminal:</p>
-<pre class="js"><code>curl -s https://your-store.com/ | grep -o 'var urls = \[[^]]*\]'</code></pre>
+<pre class="js"><code>curl -sL https://your-store.com/ | grep -o 'var urls = \[[^]]*\]'</code></pre>
 <p>Of five public Shopify storefronts I checked that day, four still
 loaded script tags, from two to seven each.</p>
 
@@ -178,10 +178,9 @@ embed blocks</a>).</p>
 <h2 id="limits">What the page source can't tell you</h2>
 <ul>
 <li>A password-protected store answers every page with its password
-page, which has no script list, so it looks clean when it isn't. Remove
-the storefront password while you check.</li>
-<li>It shows the script tags on the page you load. Check the home page
-and a product page if an app might only load on some pages.</li>
+page, which has no script list, so from outside it looks clean when it
+isn't. Enter the password in your browser first, then view the page
+source.</li>
 <li>It shows script tags only. Scripts an app has already moved to an
 app embed block, or that someone pasted into the theme code, aren't in
 this list, and they don't stop on March 1.</li>

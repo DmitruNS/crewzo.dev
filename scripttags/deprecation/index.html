@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shopify script tag deprecation: October 1, 2026 and March 1, 2027 | Crewzo</title><meta name="description" content="Since October 1, 2026 apps can&#x27;t create or update Shopify script tags. On March 1, 2027 storefronts stop loading them. Which apps it covers and what to do.">
+<title>Shopify script tag deprecation: dates, what to do | Crewzo</title><meta name="description" content="Since October 1, 2026 apps can&#x27;t create or update Shopify script tags. On March 1, 2027 storefronts stop loading them. Which apps it covers and what to do.">
 <link rel="canonical" href="https://crewzo.dev/scripttags/deprecation/"><meta property="og:site_name" content="Crewzo"><meta property="og:image" content="https://crewzo.dev/og/scripttags-deprecation.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shopify script tag deprecation: October 1, 2026 and March 1, 2027"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -126,7 +126,8 @@ source for each point.</p>
 <code>POST</code> and <code>PUT</code> requests to the ScriptTag REST
 Admin API resource return <code>422 Unprocessable Entity</code>. This
 applies to every API version, so pinning an older version doesn't put it
-off. Script tags that were installed before that date keep running
+off. Apps built by partners get these errors. Script tags that were
+installed before that date keep running
 (<a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">Shopify
 changelog, August 24, 2026</a>;
 <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront">Storefront
@@ -153,8 +154,10 @@ script tags</a>).</p>
 of <code>online_store</code>. Script tags on the Order status page
 (<code>display_scope</code> of <code>order_status</code>) were covered by
 an earlier, separate deprecation and have already stopped working there.
-If a script tag uses <code>all</code>, both schedules apply to it
-(<a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">changelog</a>).</p>
+If a script tag uses <code>all</code>, Shopify points to the Order
+status schedule as well
+(<a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront#timeline">Storefront
+script tags, Timeline</a>).</p>
 
 <h2 id="why">Why Shopify is doing it</h2>
 <p>A script tag runs JavaScript on a storefront without showing up in the
@@ -200,8 +203,9 @@ script tags</a>).</p>
 <h2 id="banner">No warning banner for merchants, for now</h2>
 <p>An earlier version of Shopify's plan included a banner warning
 merchants who install an app that uses script tags. Shopify has decided
-not to show it for now, so merchants may not hear about this from
-Shopify before their features stop.</p>
+not to show it for now
+(<a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront#what-changed-on-october-1-2026">Storefront
+script tags</a>).</p>
 
 <h2 id="help">If you want help</h2>
 <p>To see what a store loads today, read
