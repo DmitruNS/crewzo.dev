@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify script tag deprecation: October 1, 2026 and March 1, 2027 | Crewzo</title><meta name="description" content="Since October 1, 2026 apps can&#x27;t create or update Shopify script tags. On March 1, 2027 storefronts stop loading them. Which apps it covers and what to do.">
+<link rel="canonical" href="https://crewzo.dev/scripttags/deprecation/"><meta property="og:site_name" content="Crewzo"><meta property="og:image" content="https://crewzo.dev/og/scripttags-deprecation.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Shopify script tag deprecation: October 1, 2026 and March 1, 2027"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://crewzo.dev/#organization",
+   "name": "Crewzo",
+   "url": "https://crewzo.dev/",
+   "logo": "https://crewzo.dev/apple-touch-icon.png",
+   "email": "support@crewzo.dev",
+   "founder": {
+    "@type": "Person",
+    "name": "Dmitrii Voroshilov",
+    "url": "https://github.com/DmitruNS"
+   },
+   "sameAs": [
+    "https://github.com/DmitruNS",
+    "https://whop.com/membercloser/",
+    "https://apify.com/dmitruns"
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://crewzo.dev/scripttags/deprecation/#article",
+   "headline": "Shopify script tag deprecation: October 1, 2026 and March 1, 2027",
+   "description": "Since October 1, 2026 apps can't create or update Shopify script tags. On March 1, 2027 storefronts stop loading them. Which apps it covers and what to do.",
+   "url": "https://crewzo.dev/scripttags/deprecation/",
+   "mainEntityOfPage": "https://crewzo.dev/scripttags/deprecation/",
+   "image": "https://crewzo.dev/og/scripttags-deprecation.png",
+   "inLanguage": "en",
+   "datePublished": "2026-12-29T00:00:00+01:00",
+   "dateModified": "2026-12-29T00:00:00+01:00",
+   "author": {
+    "@type": "Person",
+    "name": "Dmitrii Voroshilov",
+    "url": "https://github.com/DmitruNS"
+   },
+   "publisher": {
+    "@id": "https://crewzo.dev/#organization"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Crewzo",
+     "item": "https://crewzo.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Script tag migration",
+     "item": "https://crewzo.dev/scripttags/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What changes and when",
+     "item": "https://crewzo.dev/scripttags/deprecation/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<meta property="og:type" content="article"><meta property="og:title" content="Shopify script tag deprecation: October 1, 2026 and March 1, 2027"><meta property="og:description" content="Since October 1, 2026 apps can&#x27;t create or update Shopify script tags. On March 1, 2027 storefronts stop loading them. Which apps it covers and what to do."><meta property="og:url" content="https://crewzo.dev/scripttags/deprecation/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--navy:#0d2352;--navy2:#173a85;--ink:#121826;--muted:#5b6474;--line:#e4e7ee;--bg:#fff;--soft:#f5f7fb;--blue:#2457f5;--blue2:#1d47d1;--sun:#ffe11a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 20px;font-size:16px;transition:background .15s ease,transform .15s ease}
+.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn.sm{padding:8px 14px;font-size:14px;box-shadow:none}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+footer{padding:28px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+.hero{background:#0d2352;color:#fff}
+.hero .wrap{padding-top:56px;padding-bottom:56px;max-width:760px}
+.hero .back{display:inline-block;color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:18px}
+.hero .back:hover{color:#fff;text-decoration:underline}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.meta{margin:0;color:rgba(255,255,255,.75);font-size:15px}
+article{max-width:760px;margin:0 auto;padding:48px 24px 72px}
+article h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.015em;line-height:1.2;margin:48px 0 14px;font-weight:800}
+article p,article li{font-size:17px;line-height:1.7}
+article a{color:var(--blue)}
+article code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+article pre{background:#0f172a;color:#e5e7eb;border-radius:12px;padding:18px 20px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:0;padding:0;color:inherit;font-size:14px;overflow-wrap:normal}
+article blockquote{margin:18px 0;padding:4px 18px;border-left:3px solid var(--blue);color:var(--muted)}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+@media (max-width:600px){article{padding:32px 20px 56px}article p,article li{font-size:16px}.hero .wrap{padding-top:40px;padding-bottom:40px}}
+.brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
+.brand,.btn.sm{white-space:nowrap}
+@media (max-width:560px){.brand .by{display:none}}</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a><a class="btn sm" href="/scripttags/">Script tag migration</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><a class="back" href="/scripttags/">&larr; Script tag migration</a><h1>Shopify script tag deprecation: October 1, 2026 and March 1, 2027</h1><p class="meta">Dmitrii Voroshilov &middot; December 29, 2026</p></div></div>
+<article>
+<p>Shopify is removing script tags from storefronts in two steps. The
+first already happened on October 1, 2026. The second, on March 1, 2027,
+is the one that turns features off in live stores. This page puts
+together what Shopify has published about both dates, with a link to the
+source for each point.</p>
+
+<h2 id="october-1-2026">October 1, 2026: no new script tags</h2>
+<p>Since October 1, 2026 the <code>scriptTagCreate</code> and
+<code>scriptTagUpdate</code> mutations return a user error, and
+<code>POST</code> and <code>PUT</code> requests to the ScriptTag REST
+Admin API resource return <code>422 Unprocessable Entity</code>. This
+applies to every API version, so pinning an older version doesn't put it
+off. Script tags that were installed before that date keep running
+(<a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">Shopify
+changelog, August 24, 2026</a>;
+<a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront">Storefront
+script tags</a>).</p>
+<p>The practical effect: a store that installs your app today gets no
+script tag at all. Shopify's own guide says that such a store "doesn't
+get the functionality that the script tag provided" until the app ships
+a working replacement.</p>
+
+<h2 id="march-1-2027">March 1, 2027: storefronts stop loading them</h2>
+<p>On March 1, 2027 Shopify stops injecting script tags into storefront
+pages. The script no longer loads, and any feature that depends on it
+stops working in that store. Review widgets, chat bubbles, pop-ups and
+tracking that load through a script tag all fall under this.</p>
+<p>After that date, leftover script tag records have no effect, so there
+is nothing to delete afterwards. Until then, Shopify warns that a script
+tag and its replacement running at the same time load your script twice,
+which can double-count analytics events or show your app's interface
+twice (<a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront#what-changes-on-march-1-2027">Storefront
+script tags</a>).</p>
+
+<h2 id="which-script-tags">Which script tags are covered</h2>
+<p>This deprecation covers script tags with a <code>display_scope</code>
+of <code>online_store</code>. Script tags on the Order status page
+(<code>display_scope</code> of <code>order_status</code>) were covered by
+an earlier, separate deprecation and have already stopped working there.
+If a script tag uses <code>all</code>, both schedules apply to it
+(<a href="https://shopify.dev/changelog/posts/online-store-script-tags-deprecation">changelog</a>).</p>
+
+<h2 id="why">Why Shopify is doing it</h2>
+<p>A script tag runs JavaScript on a storefront without showing up in the
+theme editor, so merchants find it hard to see and control. Shopify's
+replacements are visible in the theme editor (app embed blocks) or run
+in a sandbox that respects customer privacy permissions (web pixels).</p>
+
+<h2 id="what-still-works">What still works</h2>
+<p>The <code>scriptTags</code> query and the <code>scriptTagDelete</code>
+mutation keep working, so an app can still list and remove the script
+tags it created. The details, including the fields a script tag has, are
+in <a href="/scripttags/scripttag-api/">ScriptTag API after October 1,
+2026</a>.</p>
+
+<h2 id="what-to-do">What to do before March 1</h2>
+<ul>
+<li>If the script shows something on the page or changes it, move it to
+an app embed block in a theme app extension.</li>
+<li>If it only collects analytics or conversion data, use a web pixel,
+which needs no action from the merchant.</li>
+<li>Keep the script tag until the replacement is confirmed running, then
+delete it. App embed blocks are off until the merchant turns them on, so
+deleting first leaves a gap where neither works.</li>
+</ul>
+<p>How to choose between an app embed block, an app block and a web
+pixel is covered in <a href="/scripttags/app-embed-or-app-block/">What
+replaces a script tag</a>. The full move, step by step on a development
+store, is in <a href="/scripttags/guide/">the migration guide</a>.</p>
+
+<h2 id="custom-apps">Custom apps created in the Shopify admin</h2>
+<p>Apps created directly in the Shopify admin, rather than with Shopify
+CLI or the Dev Dashboard, can't use app extensions. That rules out both
+theme app extensions and web pixels, so they have no extension-based
+replacement. Shopify's advice depends on who maintains the app: if you
+maintain it, move the script into the theme, with a custom Liquid block
+where possible; if an agency or another developer does, they need to
+move it or build a replacement; and if a third-party service had the
+store create the app and paste its access token into their dashboard,
+that service needs to release a real app
+(<a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/storefront#apps-that-cant-use-app-extensions">Storefront
+script tags</a>).</p>
+
+<h2 id="banner">No warning banner for merchants, for now</h2>
+<p>An earlier version of Shopify's plan included a banner warning
+merchants who install an app that uses script tags. Shopify has decided
+not to show it for now, so merchants may not hear about this from
+Shopify before their features stop.</p>
+
+<h2 id="help">If you want help</h2>
+<p>To see what a store loads today, read
+<a href="/scripttags/find-script-tags/">How to find the script tags a
+Shopify store loads</a> or run the free
+<a href="https://github.com/DmitruNS/shopify-scripttag-check">shopify-scripttag-check</a>.
+If you'd rather hand it off: a $49 audit lists every script tag and what
+to do about each, and moving one script tag to an app embed block is
+$299, with the $49 counted toward it. Details are on
+<a href="/scripttags/">the script tag migration page</a>.</p>
+<p>Sources checked on December 29, 2026.</p>
+</article>
+</main>
+<footer><div class="wrap"><span>Crewzo by Dmitrii Voroshilov</span><nav><a href="https://github.com/DmitruNS">GitHub</a><a href="/scripttags/terms.html">Terms</a><a href="/scripttags/privacy.html">Privacy</a><a href="/scripttags/refunds.html">Refunds</a></nav></div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c0ea99135d94591b0f89f39802aa6bb"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

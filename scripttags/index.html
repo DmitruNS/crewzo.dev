@@ -126,6 +126,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 @media (max-width:960px){.tiers{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:56px}section{padding:56px 0}ol.steps{grid-template-columns:1fr}.free{flex-direction:column;align-items:flex-start}}
 @media (max-width:520px){.tiers{grid-template-columns:1fr}.wrap{padding:0 20px}h2{margin-bottom:24px}}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.reads a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}.reads a:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(13,35,82,.08)}.reads a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.reads h3{font-size:17px;line-height:1.3;margin:0;font-weight:700}.reads p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:960px){.reads{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.reads{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
 .brand,.btn.sm{white-space:nowrap}
@@ -146,8 +149,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <h2>Pick what you need</h2>
 <div class="tiers">
 <article class="tier first"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></div><span class="tag">Start here</span><h3>Audit</h3><p class="price">$49</p><p>For store owners and app developers. I list every script tag your store loads (or every place your app still creates one), which app each one belongs to, or that it&#x27;s left over from a removed app, and what to do about each before March 1. A written report. If you then order a move, the $49 counts toward its price.</p></article>
-<article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div><h3>One script tag moved</h3><p class="price">$299</p><p>For app developers. One script tag moved to an app embed block in a theme app extension, tested on a development store, ready for you to release.</p></article>
-<article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3>Up to three script tags</h3><p class="price">$599</p><p>The same, for an app that injects up to three script tags.</p></article>
+<article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div><h3>One script tag moved</h3><p class="price">$299</p><p>For app developers. One script tag moved to an app embed block in a theme app extension, tested on a development store, ready for you to release. After an audit, the $49 counts toward its price.</p></article>
+<article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3>Up to three script tags</h3><p class="price">$599</p><p>The same, for an app that injects up to three script tags. After an audit, the $49 counts toward its price.</p></article>
 <article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3>Larger apps</h3><p class="price">from $999</p><p>More than three script tags or several apps. The price and the date are set after the audit, and the $49 counts toward it.</p></article>
 </div>
 </div></section>
@@ -159,6 +162,15 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <li>You pay for the move, minus the $49 you paid for the audit, only after you agree to its price and date.</li>
 </ol>
 <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Full refund if the audit is not delivered within 5 days of access.</p>
+</div></section>
+<section><div class="wrap">
+<h2>How the change works</h2>
+<div class="reads">
+<a href="/scripttags/deprecation/"><h3>What changes and when</h3><p>October 1, 2026 and March 1, 2027, which script tags are covered, and what to do first.</p></a>
+<a href="/scripttags/scripttag-api/"><h3>The ScriptTag API now</h3><p>Which calls fail since October 1, which still work, and how to audit your app.</p></a>
+<a href="/scripttags/find-script-tags/"><h3>Find a store&#x27;s script tags</h3><p>The scriptTags query for app developers, the page source for anyone.</p></a>
+<a href="/scripttags/app-embed-or-app-block/"><h3>What replaces a script tag</h3><p>App embed block, app block or web pixel, and the order to switch in.</p></a>
+</div>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Check it yourself first</h2>
