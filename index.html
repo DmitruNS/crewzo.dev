@@ -103,7 +103,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.door{text-decoration:none;color:inherit}.door h3{font-size:19px}.door h3 span{color:var(--blue)}
 .door:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (max-width:960px){.doors{grid-template-columns:1fr}}.more{margin:24px 0 0;font-weight:600}.more a{color:var(--blue);text-decoration:none}.more a:hover{text-decoration:underline}.more a:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
-.brand .by{margin-left:8px;font-weight:500;color:var(--muted)}</style></head>
+.brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
+.brand,.btn.sm{white-space:nowrap}
+@media (max-width:560px){.brand .by{display:none}}</style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a></div></header>
 <div class="hero"><div class="wrap home"><h1>Crewzo: audits and migrations before a platform shuts down</h1><p class="lede">Audit: $49, delivered within 5 days of getting access, or a full refund.</p></div></div>
