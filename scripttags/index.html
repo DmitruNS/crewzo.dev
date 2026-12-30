@@ -70,7 +70,7 @@
 </script>
 <meta property="og:url" content="https://crewzo.dev/scripttags/"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-:root{--navy:#0d2352;--navy2:#173a85;--ink:#121826;--muted:#5b6474;--line:#e4e7ee;--bg:#fff;--soft:#f5f7fb;--blue:#2457f5;--blue2:#1d47d1;--sun:#ffe11a}
+:root{--navy:#0d2352;--ink:#121826;--muted:#5b6474;--line:#e4e7ee;--bg:#fff;--soft:#f5f7fb;--blue:#2457f5;--blue2:#1d47d1;--sun:#ffe11a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -79,13 +79,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .brand{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 20px;font-size:16px;transition:background .15s ease,transform .15s ease}
 .btn:hover{background:var(--blue2);transform:translateY(-1px)}
-.btn.sm{padding:8px 14px;font-size:14px;box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:14px}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.hero{position:relative;overflow:hidden;color:#fff;background:var(--navy)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
+.hero{color:#fff;background:var(--navy)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
 h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
 .lede{font-size:clamp(17px,1.8vw,19px);color:rgba(255,255,255,.82);margin:0 0 32px;max-width:58ch}
-.count{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.count{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px}
 .count .num{font-size:clamp(72px,9vw,112px);line-height:.95;font-weight:800;letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums}
 .count .lbl{margin-top:10px;font-size:16px;font-weight:600;color:#fff}
 .count.past .num{color:rgba(255,255,255,.55)}
@@ -118,7 +118,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
 .sub{margin:12px 0 0;font-size:14px;color:rgba(255,255,255,.7)}
-.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--blue);background:#eaf0ff;border-radius:999px;padding:3px 10px;margin:-4px 0 10px}
 .proof{border-bottom:1px solid var(--line);background:#fff}
 .proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--muted)}
 .proof a{color:var(--ink);font-weight:600;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
@@ -137,13 +136,13 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 .brand,.btn.sm{white-space:nowrap}
 @media (max-width:560px){.brand .by{display:none}}</style></head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a><a class="btn sm" href="mailto:support@crewzo.dev?subject=Script%20tag%20audit&amp;body=Store%20address%20or%20app%20repository%3A%0AWhat%20you%20need%3A%0A" rel="noopener">Ask for the audit ($49)</a></div></header>
+<header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a><a class="btn sm" href="/go/scripttags/site/">Order the audit ($49)</a></div></header>
 <div class="hero"><div class="wrap">
 <div>
 <h1>Your script tags stop running on March 1, 2027</h1>
 <p class="lede">On March 1, 2027 Shopify stops injecting script tags into online store pages. Whatever a store still loads that way stops running that day: review widgets, chat bubbles, tracking, upsell pop-ups.</p>
-<a class="btn" href="mailto:support@crewzo.dev?subject=Script%20tag%20audit&amp;body=Store%20address%20or%20app%20repository%3A%0AWhat%20you%20need%3A%0A" rel="noopener">Ask for the audit ($49) <span aria-hidden="true">&rarr;</span></a>
-<p class="sub">Opens an email. Doing it yourself? <a href="guide/" style="color:#fff;font-weight:600">Read the step-by-step guide</a></p>
+<a class="btn" href="/go/scripttags/site/">Order the audit ($49) <span aria-hidden="true">&rarr;</span></a>
+<p class="sub">Doing it yourself? <a href="guide/" style="color:#fff;font-weight:600">Read the step-by-step guide</a></p>
 </div>
 <div class="count" id="count" data-target="2027-03-01" data-left="days left until March 1, 2027" data-past="Shopify stopped injecting script tags on March 1, 2027."><div class="num" id="days">Mar 1</div><div class="lbl" id="lbl">2027: Shopify stops injecting script tags</div></div>
 </div></div>
@@ -161,7 +160,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <section><div class="wrap">
 <h2>Pick what you need</h2>
 <div class="tiers">
-<article class="tier first"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></div><span class="tag">Start here</span><h3>Audit</h3><p class="price">$49</p><p>For store owners and app developers. I list every script tag your store loads (or every place your app still creates one), which app each one belongs to, or that it&#x27;s left over from a removed app, and what to do about each before March 1. A written report. If you then order a move, the $49 counts toward its price.</p></article>
+<article class="tier first"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></div><h3>Audit</h3><p class="price">$49</p><p>For store owners and app developers. I list every script tag your store loads (or every place your app still creates one), which app each one belongs to, or that it&#x27;s left over from a removed app, and what to do about each before March 1. A written report. If you then order a move, the $49 counts toward its price.</p></article>
 <article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div><h3>One script tag moved</h3><p class="price">$299</p><p>For app developers. One script tag moved to an app embed block in a theme app extension, tested on a development store, ready for you to release. After an audit, the $49 counts toward its price.</p></article>
 <article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3>Up to three script tags</h3><p class="price">$599</p><p>The same, for an app that injects up to three script tags. After an audit, the $49 counts toward its price.</p></article>
 <article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3>Larger apps</h3><p class="price">from $999</p><p>More than three script tags or several apps. The price and the date are set after the audit, and the $49 counts toward it.</p></article>
@@ -170,11 +169,11 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <section class="alt"><div class="wrap">
 <h2>How it works</h2>
 <ol class="steps">
-<li>Order the audit and send your store address or app repository.</li>
-<li>I send the audit within 5 days of getting access. If you need script tags moved, it includes a fixed price and a date, set before March 1.</li>
-<li>You pay for the move, minus the $49 you paid for the audit, only after you agree to its price and date.</li>
+<li>Order the audit, then email support@crewzo.dev from your Whop account email with your store address or your app&#x27;s repository link.</li>
+<li>If the repository is private, give read access on GitHub to the account DmitruNS. If the store is password-protected, send its storefront password. A store address or a public repository needs nothing else.</li>
+<li>I send the audit within 48 hours of getting access, or of your email when no access is needed. If you need script tags moved, it includes a fixed price and a date, set before March 1. You pay for the move, minus the $49 you paid for the audit, only after you agree to its price and date.</li>
 </ol>
-<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Full refund if the audit is not delivered within 5 days of access.</p>
+<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Full refund if the audit is not delivered within 48 hours of access, or of your email when no access is needed.</span></p>
 </div></section>
 <section><div class="wrap">
 <h2>How the change works</h2>
@@ -187,7 +186,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Check it yourself first</h2>
-<div class="free"><p>The free script <a href="https://github.com/DmitruNS/shopify-scripttag-check">shopify-scripttag-check</a> shows which script tags a store loads, or where an app still creates them. To check many stores in one run, use <a href="https://apify.com/dmitruns/shopify-script-tag-checker">Shopify Script Tag Checker on&nbsp;Apify</a>.</p><a class="btn" href="mailto:support@crewzo.dev?subject=Script%20tag%20audit&amp;body=Store%20address%20or%20app%20repository%3A%0AWhat%20you%20need%3A%0A" rel="noopener">Ask for the audit ($49)</a></div>
+<div class="free"><p>The free script <a href="https://github.com/DmitruNS/shopify-scripttag-check">shopify-scripttag-check</a> shows which script tags a store loads, or where an app still creates them. To check many stores in one run, use <a href="https://apify.com/dmitruns/shopify-script-tag-checker">Shopify Script Tag Checker on&nbsp;Apify</a>.</p><a class="btn" href="/go/scripttags/site/">Order the audit ($49)</a></div>
 </div></section>
 <footer><div class="wrap"><span>Crewzo by Dmitrii Voroshilov</span><nav><a href="https://github.com/DmitruNS">GitHub</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav></div></footer>
 <script>
@@ -211,10 +210,10 @@ function render(d){
   var lines=['Store: '+host,'Script tags found:'].concat(order.map(function(h){return '- '+h;}));
   var ch=el('div','choices');
   ch.appendChild(choice('This is my app','Move it to an app embed block: $299, up to three script tags $599. After an audit, the $49 counts toward its price.','Ask for the move',mail('Script tag move',lines.concat(['My app:']))));
-  ch.appendChild(choice('I own the store','Audit for $49: which app each script tag belongs to, and what to do about it.','Ask for the audit ($49)',mail('Script tag audit',lines)));
+  ch.appendChild(choice('I own the store','Audit for $49: which app each script tag belongs to, and what to do about it.','Order the audit ($49)','/go/scripttags/site/'));
   show(n+(n===1?' script tag on ':' script tags on ')+host,'These stop loading on March 1, 2027.',[ul,ch]);
  }else if(d.status==='ok'){show('No script tags on '+host,'Nothing on its home page stops loading on March 1, 2027.');}
- else if(d.status==='password_protected'){var c=el('div','choices');c.appendChild(choice('I own the store','Audit for $49: I check it with access you give me.','Ask for the audit ($49)',mail('Script tag audit',['Store: '+host,'The store is password-protected.'])));show(host+' is password-protected','It can\u0027t be checked from outside. Enter the password in your browser and search the page source for asyncLoad, or ask for the audit.',[c]);}
+ else if(d.status==='password_protected'){var c=el('div','choices');c.appendChild(choice('I own the store','Audit for $49: after checkout, send me the storefront password.','Order the audit ($49)','/go/scripttags/site/'));show(host+' is password-protected','It can\u0027t be checked from outside. Enter the password in your browser and search the page source for asyncLoad, or ask for the audit.',[c]);}
  else if(d.status==='not_shopify'){var fh=d.final_host||host;if(fh!==host){show('Couldn\u0027t check '+host,'Its home page is at '+fh+', which isn\u0027t served by a Shopify online store, so this check can\u0027t read it.');}else{show(host+' doesn\u0027t look like a Shopify store','Check the address and try again.');}}
  else if(d.status==='unreachable'){show('Couldn\u0027t load '+host,'Check the address and try again.');}
  else if(d.status==='rate_limited'){show('Too many checks in a minute','Try again in a minute.');}
