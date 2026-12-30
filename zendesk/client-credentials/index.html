@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zendesk API token to OAuth client credentials before April 30, 2027 | Crewzo</title><meta name="description" content="On April 30, 2027 Zendesk deactivates every remaining API token. How to move a script or background job to the client credentials grant: create a confidential OAuth client, request an access token, and renew it, because new clients issue tokens that expire after 30 minutes.">
+<link rel="canonical" href="https://crewzo.dev/zendesk/client-credentials/"><meta property="og:site_name" content="Crewzo"><meta property="og:image" content="https://crewzo.dev/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Crewzo: audits and migrations before a platform shuts down"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://crewzo.dev/#organization",
+   "name": "Crewzo",
+   "url": "https://crewzo.dev/",
+   "logo": "https://crewzo.dev/apple-touch-icon.png",
+   "email": "support@crewzo.dev",
+   "founder": {
+    "@type": "Person",
+    "name": "Dmitrii Voroshilov",
+    "url": "https://github.com/DmitruNS"
+   },
+   "sameAs": [
+    "https://github.com/DmitruNS",
+    "https://whop.com/membercloser/",
+    "https://apify.com/dmitruns"
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://crewzo.dev/zendesk/client-credentials/#article",
+   "headline": "Zendesk API tokens stop working on April 30, 2027: moving a script to client credentials",
+   "description": "On April 30, 2027 Zendesk deactivates every remaining API token. How to move a script or background job to the client credentials grant: create a confidential OAuth client, request an access token, and renew it, because new clients issue tokens that expire after 30 minutes.",
+   "url": "https://crewzo.dev/zendesk/client-credentials/",
+   "mainEntityOfPage": "https://crewzo.dev/zendesk/client-credentials/",
+   "image": "https://crewzo.dev/og/home.png",
+   "inLanguage": "en",
+   "datePublished": "2026-12-30T00:00:00+01:00",
+   "dateModified": "2026-12-30T00:00:00+01:00",
+   "author": {
+    "@type": "Person",
+    "name": "Dmitrii Voroshilov",
+    "url": "https://github.com/DmitruNS"
+   },
+   "publisher": {
+    "@id": "https://crewzo.dev/#organization"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Crewzo",
+     "item": "https://crewzo.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Zendesk API tokens",
+     "item": "https://crewzo.dev/zendesk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Client credentials",
+     "item": "https://crewzo.dev/zendesk/client-credentials/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<meta property="og:type" content="article"><meta property="og:title" content="Zendesk API tokens stop working on April 30, 2027: moving a script to client credentials"><meta property="og:description" content="On April 30, 2027 Zendesk deactivates every remaining API token. How to move a script or background job to the client credentials grant: create a confidential OAuth client, request an access token, and renew it, because new clients issue tokens that expire after 30 minutes."><meta property="og:url" content="https://crewzo.dev/zendesk/client-credentials/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--navy:#0d2352;--navy2:#173a85;--ink:#121826;--muted:#5b6474;--line:#e4e7ee;--bg:#fff;--soft:#f5f7fb;--blue:#2457f5;--blue2:#1d47d1;--sun:#ffe11a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 20px;font-size:16px;transition:background .15s ease,transform .15s ease}
+.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn.sm{padding:8px 14px;font-size:14px;box-shadow:none}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+footer{padding:28px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+.hero{background:#0d2352;color:#fff}
+.hero .wrap{padding-top:56px;padding-bottom:56px;max-width:760px}
+.hero .back{display:inline-block;color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:18px}
+.hero .back:hover{color:#fff;text-decoration:underline}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.meta{margin:0;color:rgba(255,255,255,.75);font-size:15px}
+article{max-width:760px;margin:0 auto;padding:48px 24px 72px}
+article h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.015em;line-height:1.2;margin:48px 0 14px;font-weight:800}
+article p,article li{font-size:17px;line-height:1.7}
+article a{color:var(--blue)}
+article code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+article pre{background:#0f172a;color:#e5e7eb;border-radius:12px;padding:18px 20px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:0;padding:0;color:inherit;font-size:14px;overflow-wrap:normal}
+article blockquote{margin:18px 0;padding:4px 18px;border-left:3px solid var(--blue);color:var(--muted)}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+@media (max-width:600px){article{padding:32px 20px 56px}article p,article li{font-size:16px}.hero .wrap{padding-top:40px;padding-bottom:40px}}
+.brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
+.brand,.btn.sm{white-space:nowrap}
+@media (max-width:560px){.brand .by{display:none}}article .tbl{overflow-x:auto;margin:18px 0}article pre,article .tbl{scrollbar-width:thin;scrollbar-color:rgba(127,127,127,.45) transparent}article table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.5}article th,article td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}article th{font-weight:600;color:var(--muted);font-size:14px}article td code{white-space:nowrap}@media (max-width:600px){article thead{display:none}article tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}article td{display:block;border:0;padding:2px 0}article td code{white-space:normal}article td+td::before{content:"\2192\00a0";color:var(--muted)}}article p code,article li code{white-space:nowrap}article code.long{white-space:normal}article blockquote{border-left-color:var(--line)}article .dates td:first-child{white-space:nowrap}</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a><a class="btn sm" href="/zendesk/">Zendesk API tokens</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><a class="back" href="/zendesk/">&larr; Zendesk API tokens</a><h1>Zendesk API tokens stop working on April 30, 2027: moving a script to client credentials</h1><p class="meta">Dmitrii Voroshilov &middot; December 30, 2026</p></div></div>
+<article>
+<p>On April 30, 2027 Zendesk permanently deactivates every remaining API
+token, and every request authenticated as <code>{email}/token</code> stops
+working. There is no way to get more time: since October 27, 2026 no account
+can create a new API token, and on July 28, 2026 every token unused for 30
+days or more was deactivated, with 60 days to reactivate it before it's
+deleted.</p>
+<p>For a script or background job that runs on its own, with no one signing in,
+Zendesk's replacement is the client credentials grant: the script trades a
+client ID and secret for a short-lived access token and sends it as
+<code>Bearer</code>. This page moves one such script over, including the part
+that's easy to miss: renewing the token, because new OAuth clients issue
+tokens that expire after 30 minutes.</p>
+
+<h2 id="flow">Is client credentials the right flow for your code?</h2>
+<div class="tbl"><table>
+<thead><tr><th>Your code</th><th>What Zendesk says to use</th></tr></thead>
+<tbody>
+<tr><td>A background job, data pipeline or other server-to-server script</td><td>Client credentials, with a confidential client</td></tr>
+<tr><td>An integration that acts for a user who signs in to Zendesk</td><td>Authorization code, with refresh tokens</td></tr>
+<tr><td>An app, integration or bot that other Zendesk accounts install</td><td>A global OAuth client</td></tr>
+<tr><td>Browser or mobile code that can't keep a secret</td><td>Authorization code with PKCE</td></tr>
+</tbody>
+</table></div>
+<p>Zendesk's own test: if your integration needs to act on behalf of a
+specific Zendesk user, use the authorization code flow; if not, client
+credentials. The rest of this page is the second case.</p>
+
+<h2 id="client">Step 1: create a confidential OAuth client</h2>
+<p>In Admin Center, click Apps and integrations, then APIs &gt; OAuth clients,
+and Add OAuth client. Create it as a confidential client: this flow is only
+for server-side code where the secret stays secret. It needs no redirect
+URI.</p>
+<p>Two things to decide before you save:</p>
+<ul>
+<li>Who creates it. The access token acts as the user associated with the
+client, with that user's permissions, so Zendesk advises giving that user
+only what the script needs.</li>
+<li>Its scopes. <code>read</code> covers GET endpoints and <code>write</code>
+covers POST, PUT and DELETE. If you set allowed scopes on the client, every
+token request has to stay inside them.</li>
+</ul>
+<p>In the request below, <code>client_id</code> is the client's Identifier
+value and <code>client_secret</code> its Secret.</p>
+
+<h2 id="token">Step 2: request an access token</h2>
+<pre><code>curl https://{subdomain}.zendesk.com/oauth/tokens \
+  -H "Content-Type: application/json" \
+  -d '{"grant_type": "client_credentials",
+       "client_id": "YOUR_CLIENT_IDENTIFIER",
+       "client_secret": "YOUR_CLIENT_SECRET",
+       "scope": "read"}'</code></pre>
+<p>The answer holds <code>access_token</code>, <code>token_type</code>
+(<code>bearer</code>), <code>expires_in</code> and <code>scope</code>. There
+is no refresh token in this flow. When the access token expires, you make the
+same request again.</p>
+<p>How long it lasts depends on when the client was created. For clients
+created on or after April 30, 2026 the default is 30 minutes; you can ask for
+anything from 300 seconds to 2 days with <code>expires_in</code>. For older
+clients the default is no expiry. Code that assumes the token lives forever
+works with an old client and breaks half an hour into its first run with a
+new one.</p>
+
+<h2 id="code">Step 3: change the script</h2>
+<p>A typical API token script, here from the test folder of the scanner
+below:</p>
+<pre><code>import os
+
+import requests
+
+ZENDESK = &quot;https://acme.zendesk.com/api/v2&quot;
+email = os.environ[&quot;ZENDESK_EMAIL&quot;]
+api_token = os.environ[&quot;ZENDESK_API_TOKEN&quot;]
+
+session = requests.Session()
+session.auth = (f&quot;{email}/token&quot;, api_token)
+
+users = session.get(f&quot;{ZENDESK}/users.json&quot;, timeout=30).json()[&quot;users&quot;]</code></pre>
+<p>The same script with client credentials. The token is fetched on the first
+request and again a minute before it expires, so a long export doesn't fail
+halfway:</p>
+<pre><code>import os
+import time
+
+import requests
+
+BASE = &quot;https://acme.zendesk.com&quot;
+
+
+class ZendeskAuth(requests.auth.AuthBase):
+    &quot;&quot;&quot;Client credentials access token, renewed before it expires.&quot;&quot;&quot;
+
+    def __init__(self, client_id, client_secret, scope=&quot;read&quot;):
+        self.client_id = client_id
+        self.client_secret = client_secret
+        self.scope = scope
+        self.token = None
+        self.expires_at = 0.0
+
+    def access_token(self):
+        if self.token is None or time.time() &gt; self.expires_at - 60:
+            resp = requests.post(f&quot;{BASE}/oauth/tokens&quot;, json={
+                &quot;grant_type&quot;: &quot;client_credentials&quot;,
+                &quot;client_id&quot;: self.client_id,
+                &quot;client_secret&quot;: self.client_secret,
+                &quot;scope&quot;: self.scope,
+            }, timeout=30)
+            resp.raise_for_status()
+            data = resp.json()
+            self.token = data[&quot;access_token&quot;]
+            # expires_in is null for clients created before April 30, 2026:
+            # their tokens don&#x27;t expire
+            lifetime = data.get(&quot;expires_in&quot;) or 10**9
+            self.expires_at = time.time() + lifetime
+        return self.token
+
+    def __call__(self, req):
+        req.headers[&quot;Authorization&quot;] = f&quot;Bearer {self.access_token()}&quot;
+        return req
+
+
+session = requests.Session()
+session.auth = ZendeskAuth(os.environ[&quot;ZENDESK_CLIENT_ID&quot;],
+                           os.environ[&quot;ZENDESK_CLIENT_SECRET&quot;])
+
+users = session.get(f&quot;{BASE}/api/v2/users.json&quot;, timeout=30).json()[&quot;users&quot;]</code></pre>
+<p>Only the way the session authenticates changes; the calls after it stay
+as they were. If you use a client library, check whether it takes an OAuth
+access token: zenpy, for example, accepts <code>oauth_token</code>.</p>
+
+<h2 id="check">Step 4: check the token, then the job</h2>
+<ol>
+<li>Call <code>GET /api/v2/oauth/tokens/current</code> with the new
+<code>Authorization: Bearer</code> header. Zendesk returns the token's
+properties, including its scopes, so you see what the script can do.</li>
+<li>Run the job against the account for longer than the token's lifetime, or
+request a token with a short <code>expires_in</code> to see the renewal
+happen.</li>
+<li>Move the client ID and secret into wherever the API token lived: CI
+secrets, the server's environment, the scheduler.</li>
+</ol>
+
+<h2 id="free">Find every API token in your code first, free</h2>
+<p>The free script
+<a href="https://github.com/DmitruNS/zendesk-api-token-check">zendesk-api-token-check</a>
+lists each place that authenticates with an API token, whether the code
+builds the header itself or a client library does, and what to move it to.
+Its output for the <code>python-requests</code> part of its test folder, run
+on December 30, 2026 with
+<code class="long">python zendesk_check.py example/python-requests</code>:</p>
+<pre><code>Already not working: 1 hit(s)
+  api_token/make_token.py:7:30  POST /api/v2/oauth/tokens  -&gt;  POST /oauth/tokens (Create Token for Grant Type)
+      note: Zendesk: &quot;The Create Token (POST /api/v2/oauth/tokens) endpoint is no longer available.&quot;
+
+2027-04-30: API tokens are deactivated: 2 hit(s)
+  api_token/export_users.py:10:26  {email}/token Basic auth  -&gt;  an OAuth access token sent as Bearer
+  api_token/make_token.py:8:42  {email}/token Basic auth  -&gt;  an OAuth access token sent as Bearer</code></pre>
+
+<h2 id="help">If you'd rather hand it off</h2>
+<p>For $49 I read your repository and send a written report within 48 hours
+of access, or your money back: every place that authenticates with a Zendesk
+API token, by file and line, and the OAuth flow each one should move to.
+<a href="/go/zd-note/site/">Order the audit ($49)</a>.</p>
+<p>Sources checked on December 30, 2026:
+<a href="https://developer.zendesk.com/api-reference/changelog/changelog/">Zendesk
+API changelog</a>,
+<a href="https://developer.zendesk.com/documentation/authentication/api-tokens-to-oauth/">Using
+OAuth to authenticate API requests</a>,
+<a href="https://developer.zendesk.com/api-reference/ticketing/oauth/grant_type_tokens/">Grant
+Type Tokens</a>,
+<a href="https://developer.zendesk.com/api-reference/ticketing/oauth/oauth_tokens/">OAuth
+Tokens</a> and
+<a href="https://support.zendesk.com/hc/en-us/articles/8889508417946-Managing-OAuth-token-access-to-the-API">Managing
+OAuth token access to the API</a>.</p>
+</article>
+</main>
+<footer><div class="wrap"><span>Crewzo by Dmitrii Voroshilov. Independent service, not affiliated with Zendesk.</span><nav><a href="https://github.com/DmitruNS">GitHub</a><a href="/zendesk/terms.html">Terms</a><a href="/zendesk/privacy.html">Privacy</a><a href="/zendesk/refunds.html">Refunds</a></nav></div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c0ea99135d94591b0f89f39802aa6bb"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
