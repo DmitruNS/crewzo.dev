@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zendesk turns off API tokens on April 30, 2027 | Crewzo</title><meta name="description" content="Every request authenticated as {email}/token stops working that day, including through zenpy, zendesk_api, node-zendesk and the PHP, Go and Java clients. A $49 audit lists each one and the OAuth flow to move it to.">
+<meta property="og:title" content="Zendesk turns off API tokens on April 30, 2027"><meta property="og:description" content="Every request authenticated as {email}/token stops working that day, including through zenpy, zendesk_api, node-zendesk and the PHP, Go and Java clients. A $49 audit lists each one and the OAuth flow to move it to."><meta property="og:type" content="website"><meta property="og:image" content="https://crewzo.dev/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Crewzo: audits and migrations before a platform shuts down"><meta name="theme-color" content="#0d2352"><link rel="canonical" href="https://crewzo.dev/zendesk/"><meta property="og:site_name" content="Crewzo"><meta property="og:url" content="https://crewzo.dev/zendesk/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://crewzo.dev/#organization",
+   "name": "Crewzo",
+   "url": "https://crewzo.dev/",
+   "logo": "https://crewzo.dev/apple-touch-icon.png",
+   "email": "support@crewzo.dev",
+   "founder": {
+    "@type": "Person",
+    "name": "Dmitrii Voroshilov",
+    "url": "https://github.com/DmitruNS"
+   },
+   "sameAs": [
+    "https://github.com/DmitruNS",
+    "https://whop.com/membercloser/",
+    "https://apify.com/dmitruns"
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://crewzo.dev/zendesk/#service",
+   "name": "Zendesk turns off API tokens on April 30, 2027",
+   "description": "Every request authenticated as {email}/token stops working that day, including through zenpy, zendesk_api, node-zendesk and the PHP, Go and Java clients. A $49 audit lists each one and the OAuth flow to move it to.",
+   "url": "https://crewzo.dev/zendesk/",
+   "provider": {
+    "@id": "https://crewzo.dev/#organization"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Audit",
+     "priceCurrency": "USD",
+     "price": 49
+    },
+    {
+     "@type": "Offer",
+     "name": "Changes made for you, one repository",
+     "priceCurrency": "USD",
+     "price": 299
+    },
+    {
+     "@type": "Offer",
+     "name": "Changes made for you, with a Zendesk app or a global OAuth client",
+     "priceCurrency": "USD",
+     "price": 599
+    },
+    {
+     "@type": "Offer",
+     "name": "Changes made for you, several apps or repositories",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "priceCurrency": "USD",
+      "minPrice": 999
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--navy:#0d2352;--ink:#121826;--muted:#5b6474;--line:#e4e7ee;--bg:#fff;--soft:#f5f7fb;--blue:#2457f5;--blue2:#1d47d1;--sun:#ffe11a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 20px;font-size:16px;transition:background .15s ease,transform .15s ease}
+.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn.sm{padding:8px 14px;font-size:14px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{color:#fff;background:var(--navy)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
+.lede{font-size:clamp(17px,1.8vw,19px);color:rgba(255,255,255,.82);margin:0 0 32px;max-width:58ch}
+.count{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:28px}
+.count .num{font-size:clamp(72px,9vw,112px);line-height:.95;font-weight:800;letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums}
+.count .lbl{margin-top:10px;font-size:16px;font-weight:600;color:#fff}
+.count.past .num{color:rgba(255,255,255,.55)}
+section{padding:88px 0}
+section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.15;margin:0 0 32px;font-weight:800}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;transition:box-shadow .15s ease,transform .15s ease}
+.tier:hover{box-shadow:0 18px 40px -24px rgba(13,35,82,.35);transform:translateY(-2px)}
+.tier.first{border:2px solid var(--blue);padding:23px}
+.ico{width:48px;height:48px;border-radius:13px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tier.first .ico{background:var(--blue)}
+.tier h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+.tier p.price{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:2px 0 14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tier p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;font-size:16px;line-height:1.55}
+ol.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--sun);font-weight:800;font-size:18px;margin-bottom:16px}
+.note{display:flex;gap:12px;align-items:center;margin:20px 0 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:600}
+.note svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band{background:var(--navy);color:#fff}
+.band h2{color:#fff}
+.free{display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:28px}
+.free p{margin:0;font-size:17px;color:rgba(255,255,255,.88);max-width:60ch}
+.free a{color:#fff;font-weight:700}
+.free .btn{flex:0 0 auto}
+footer{padding:28px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+.sub{margin:12px 0 0;font-size:14px;color:rgba(255,255,255,.7)}
+.proof{border-bottom:1px solid var(--line);background:#fff}
+.proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--muted)}
+.proof a{color:var(--ink);font-weight:600;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.proof a:hover,.proof a:focus-visible{border-color:var(--blue);color:var(--blue)}
+@media (max-width:960px){.tiers{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:56px}section{padding:56px 0}ol.steps{grid-template-columns:1fr}.free{flex-direction:column;align-items:flex-start}}
+@media (max-width:520px){.tiers{grid-template-columns:1fr}.wrap{padding:0 20px}h2{margin-bottom:24px}}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.reads a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}.reads a:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(13,35,82,.08)}.reads a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.reads h3{font-size:17px;line-height:1.3;margin:0;font-weight:700}.reads p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:960px){.reads{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.reads{grid-template-columns:1fr}}
+.check{padding-bottom:32px}.checker{max-width:640px}.checker label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.checker .row{display:flex;gap:12px}.checker input{flex:1 1 auto;min-width:0;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-family:inherit;font-size:16px;line-height:1;color:var(--ink);background:#fff}.checker input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}.checker input[aria-invalid=true]{border-color:#c62828}.checker .btn{height:48px;border:0;cursor:pointer;font-family:inherit}.checker .btn[disabled]{opacity:.6;cursor:default;transform:none}.checker .err{margin:8px 0 0;color:#c62828;font-size:14px}.check-note{margin:16px 0 0;color:var(--muted);font-size:14px}.check-note a{color:var(--blue);white-space:nowrap}.result{margin-top:24px;max-width:880px}.result h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:700;overflow-wrap:anywhere}.result>p{margin:0 0 16px;color:var(--muted);font-size:15px}.hosts{list-style:none;margin:0 0 24px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.hosts li{padding:10px 16px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}.hosts li+li{border-top:1px solid var(--line)}.hosts .n{color:var(--muted)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}.choice{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}.choice h4{margin:0;font-size:17px;line-height:1.3}.choice p{margin:0 0 8px;color:var(--muted);font-size:15px;line-height:1.55}.choice .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:760px){.choices{grid-template-columns:1fr}}
+@media (max-width:520px){.checker .row{flex-direction:column}.checker .btn{justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand .by{margin-left:8px;font-weight:500;color:var(--muted)}
+.brand,.btn.sm{white-space:nowrap}
+@media (max-width:560px){.brand .by{display:none}}</style><style>.dl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}.dl li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 24px}.dl li+li{border-top:1px solid var(--line)}.dl .d{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}.dl h3{font-size:17px;line-height:1.3;margin:0 0 4px;font-weight:700}.dl p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}.dl a{color:var(--blue);white-space:nowrap}.tiers.two{grid-template-columns:repeat(2,1fr)}@media (max-width:620px){.dl li{grid-template-columns:1fr;gap:6px}.tiers.two{grid-template-columns:1fr}}.scan{margin:0 0 24px}.scan p{margin:0 0 16px;color:rgba(255,255,255,.82);max-width:70ch}.scan pre{margin:0;padding:20px 24px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow-x:auto;scrollbar-width:thin;color:#fff;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}.scan .cap{margin:12px 0 0;font-size:14px;color:rgba(255,255,255,.7)}.scan a,.free a{color:#fff;font-weight:700}.scan pre.narrow{display:none}@media (max-width:620px){.scan pre.wide{display:none}.scan pre.narrow{display:block;padding:14px;font-size:11.5px}}</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Crewzo<span class="by">by Dmitrii Voroshilov</span></a><a class="btn sm" href="/go/zendesk/site/">Order the audit ($49)</a></div></header>
+<div class="hero"><div class="wrap">
+<div>
+<h1>Zendesk turns off API tokens on April&nbsp;30,&nbsp;2027</h1>
+<p class="lede">Every request authenticated as {email}/token stops working that day, whether your code builds the header itself or zenpy, zendesk_api, node-zendesk or the PHP, Go and Java clients build it for you. No new API tokens can be created since October 27, 2026. This audit finds each use in your code and the OAuth flow to move it to.</p>
+<a class="btn" href="/go/zendesk/site/">Order the audit ($49) <span aria-hidden="true">&rarr;</span></a>
+</div>
+<div class="count" id="count" data-target="2027-04-30" data-left="days left until April 30, 2027" data-past="Zendesk deactivated all remaining API tokens on April 30, 2027."><div class="num" id="days">Apr 30</div><div class="lbl" id="lbl">2027: all remaining Zendesk API tokens are deactivated</div></div>
+</div></div>
+<div class="proof"><div class="wrap"><span>Open-source migration tools I&#x27;ve published:</span> <a href="https://github.com/DmitruNS/zendesk-api-token-check">zendesk-api-token-check</a> <a href="https://github.com/DmitruNS/hubspot-2027-check">hubspot-2027-check</a> <a href="https://github.com/DmitruNS/hubspot-serverless-migrate">hubspot-serverless-migrate</a> <a href="https://github.com/DmitruNS/openai-model-sunset">openai-model-sunset</a> <a href="https://github.com/DmitruNS/shopify-scripttag-check">shopify-scripttag-check</a> <a href="https://github.com/DmitruNS/lemonsqueezy-export">lemonsqueezy-export</a></div></div>
+<section><div class="wrap">
+<h2>Zendesk&#x27;s dates for API tokens and OAuth</h2>
+<ul class="dl"><li><span class="d">Already</span><div><h3>Create Token endpoint removed</h3><p>POST /api/v2/oauth/tokens is no longer available. Tokens come from POST /oauth/tokens with a grant type. <a href="https://developer.zendesk.com/api-reference/ticketing/oauth/oauth_tokens/">Zendesk&#x27;s page</a></p></div></li><li><span class="d">April 29, 2026</span><div><h3>Password settings in Zendesk apps</h3><p>Apps lost &quot;type&quot;: &quot;password&quot; settings in manifest.json. Zendesk points to a secure text setting or OAuth. <a href="https://developer.zendesk.com/api-reference/changelog/changelog/">Zendesk changelog</a></p></div></li><li><span class="d">October 27, 2026</span><div><h3>No new API tokens</h3><p>Accounts can no longer create API tokens in Admin Center or through the API. On July 28, 2026, every token unused for 30 days or more was deactivated; a deactivated token can be reactivated for 60 days, then it is deleted. <a href="https://developer.zendesk.com/api-reference/changelog/changelog/">Zendesk changelog</a></p></div></li><li><span class="d">April 1, 2027</span><div><h3>Refresh token flow for local OAuth clients</h3><p>Zendesk gives this as the deadline to adopt the refresh token flow. Its sentence doesn&#x27;t say whether clients created before April 30, 2026 are included, so the audit treats any authorization code flow without refresh as a risk. <a href="https://developer.zendesk.com/api-reference/changelog/changelog/">Zendesk changelog</a></p></div></li><li><span class="d">April 30, 2027</span><div><h3>All API tokens deactivated</h3><p>All remaining API tokens are permanently deactivated, and the API token pages leave Admin Center. Every request made with {email}/token:{api_token} stops working. <a href="https://developer.zendesk.com/api-reference/changelog/changelog/">Zendesk changelog</a></p></div></li></ul>
+</div></section>
+<section class="alt"><div class="wrap">
+<h2>Pick what you need</h2>
+<div class="tiers two">
+<article class="tier first"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></div><h3>Audit</h3><p class="price">$49</p><p>A written report: every place in your code that authenticates with a Zendesk API token, by file and line, client calls included; for each one, the OAuth flow to move it to (client credentials for an internal script, a global OAuth client for an app other accounts install); authorization code flows that never refresh; calls to the removed Create Token endpoint and password settings in app manifests; and, if you need the changes made, a fixed price and a date.</p></article>
+<article class="tier"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></div><h3>Changes made for you</h3><p class="price">From $299</p><p>$299: every API token call in one repository moved to OAuth access tokens, with token renewal added where it&#x27;s missing, each changed call run against a Zendesk account you choose (a sandbox or a test account). $599 with a Zendesk app moved off API token settings, or a global OAuth client set up for an integration other accounts install. Several apps or repositories: from $999. After an audit, the $49 counts toward the price.</p></article>
+</div>
+</div></section>
+<section><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li>Order the audit, then email support@crewzo.dev from your Whop account email with your repository link.</li>
+<li>If the repository is private, give read access on GitHub to the account DmitruNS. A public repository needs only the link.</li>
+<li>I send the audit within 48 hours of getting access, or of your email for a public repository. You pay for changes, minus the $49, only after you agree to their price and date.</li>
+</ol>
+<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Full refund if the audit is not delivered within 48 hours of access, or of your email for a public repository.</span></p>
+<p class="check-note">Not included: the changes themselves, access to your Zendesk account, and tokens used outside the repository (CI secrets, third-party connectors, marketplace apps). Zendesk lists every token in Admin Center at Apps and integrations &gt; APIs &gt; Zendesk API.</p>
+<p class="check-note">Support: <a href="mailto:support@crewzo.dev">support@crewzo.dev</a>, reply within one business day. Seller: Dmitrii Voroshilov, Serbia.</p>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Run the free scanner first</h2>
+<div class="scan"><p>zendesk-api-token-check is one Python file with no dependencies. It lists the places in your code that use a Zendesk API token, with what to move to, and the OAuth changes around the same date. Below is part of its output for April 30, 2027.</p>
+<pre class="wide"><code>  python-zenpy/api_token/sync_tickets.py:8:5  Zenpy(token=...)
+    -&gt;  Zenpy(subdomain=..., oauth_token=&lt;access token&gt;)
+      note: zenpy 2.0.57, the latest release (February 19, 2026), has no OAuth flow of
+            its own: get the access token with POST /oauth/tokens and pass it as
+            oauth_token. Its main branch adds ClientCredentialsSession in zenpy.oauth
+            (merged August 5, 2026, not released yet)
+  ruby/api_token/zendesk.rb:6:3  config.token =
+    -&gt;  config.access_token = &lt;access token&gt;
+      note: zendesk_api sends config.token as {username}/token Basic auth; access_token
+            is sent as Bearer
+  node/api_token/client.js:5:3  createClient({ token })
+    -&gt;  createClient({ ..., token: &lt;access token&gt;, oauth: true })
+      note: without oauth: true (or useOAuth: true), node-zendesk sends token as
+            {username}/token Basic auth
+  curl/api_token/backup.sh:3:28  {email}/token Basic auth
+    -&gt;  an OAuth access token sent as Bearer</code></pre><pre class="narrow"><code>  python-zenpy/api_token/sync_tickets.py:8:5
+    Zenpy(token=...)
+    -&gt;  Zenpy(subdomain=...,
+        oauth_token=&lt;access token&gt;)
+      note: zenpy 2.0.57, the latest
+            release (February 19, 2026),
+            has no OAuth flow of its own:
+            get the access token with POST
+            /oauth/tokens and pass it as
+            oauth_token. Its main branch
+            adds ClientCredentialsSession
+            in zenpy.oauth (merged August
+            5, 2026, not released yet)
+  ruby/api_token/zendesk.rb:6:3
+    config.token =
+    -&gt;  config.access_token = &lt;access
+        token&gt;
+      note: zendesk_api sends config.token
+            as {username}/token Basic
+            auth; access_token is sent as
+            Bearer
+  node/api_token/client.js:5:3
+    createClient({ token })
+    -&gt;  createClient({ ..., token: &lt;access
+        token&gt;, oauth: true })
+      note: without oauth: true (or
+            useOAuth: true), node-zendesk
+            sends token as
+            {username}/token Basic auth
+  curl/api_token/backup.sh:3:28
+    {email}/token Basic auth
+    -&gt;  an OAuth access token sent as
+        Bearer</code></pre>
+<p class="cap">Four of its 14 hits for April 30, 2027, run on December 30, 2026 against the example folder in the scanner&#x27;s repository, not against a customer&#x27;s code.</p></div>
+<div class="free"><p>The scanner is free, MIT license: <a href="https://github.com/DmitruNS/zendesk-api-token-check">zendesk-api-token-check on GitHub</a>. It can&#x27;t see tokens used outside the repository or credentials built at runtime from another file.</p><a class="btn" href="/go/zendesk/site/">Order the audit ($49)</a></div>
+</div></section>
+<footer><div class="wrap"><span>Crewzo by Dmitrii Voroshilov. Independent service, not affiliated with Zendesk.</span><nav><a href="https://github.com/DmitruNS">GitHub</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav></div></footer>
+<script>
+(function(){var c=document.getElementById('count'),p=c.dataset.target.split('-'),t=Date.UTC(+p[0],p[1]-1,+p[2]),n=new Date(),k=Math.round((t-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(k>0){document.getElementById('days').textContent=k;document.getElementById('lbl').textContent=k===1?c.dataset.left.replace(/^days /,'day '):c.dataset.left;}else{c.classList.add('past');document.getElementById('lbl').textContent=c.dataset.past;}})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c0ea99135d94591b0f89f39802aa6bb"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
