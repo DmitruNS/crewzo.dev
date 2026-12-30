@@ -116,8 +116,8 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 <article>
 <p>On April 30, 2027 Zendesk permanently deactivates every remaining API
 token, and every request authenticated as <code>{email}/token</code> stops
-working. There is no way to get more time: since October 27, 2026 no account
-can create a new API token, and on July 28, 2026 every token unused for 30
+working. New tokens can't replace them: since October 27, 2026 no account
+can create a new API token. On July 28, 2026 every token unused for 30
 days or more was deactivated, with 60 days to reactivate it before it's
 deleted.</p>
 <p>For a script or background job that runs on its own, with no one signing in,
@@ -260,9 +260,10 @@ secrets, the server's environment, the scheduler.</li>
 <a href="https://github.com/DmitruNS/zendesk-api-token-check">zendesk-api-token-check</a>
 lists each place that authenticates with an API token, whether the code
 builds the header itself or a client library does, and what to move it to.
-Its output for the <code>python-requests</code> part of its test folder, run
-on December 30, 2026 with
-<code class="long">python zendesk_check.py example/python-requests</code>:</p>
+The first part of its output for the <code>python-requests</code> part of its
+test folder, run on December 30, 2026 with
+<code class="long">python zendesk_check.py example/python-requests</code>; the
+rest lists Zendesk's sources and dates:</p>
 <pre><code>Already not working: 1 hit(s)
   api_token/make_token.py:7:30  POST /api/v2/oauth/tokens  -&gt;  POST /oauth/tokens (Create Token for Grant Type)
       note: Zendesk: &quot;The Create Token (POST /api/v2/oauth/tokens) endpoint is no longer available.&quot;
