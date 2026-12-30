@@ -146,7 +146,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
 <div class="proof"><div class="wrap"><span>Open-source migration tools I&#x27;ve published:</span> <a href="https://github.com/DmitruNS/hubspot-2027-check">hubspot-2027-check</a> <a href="https://github.com/DmitruNS/hubspot-serverless-migrate">hubspot-serverless-migrate</a> <a href="https://github.com/DmitruNS/openai-model-sunset">openai-model-sunset</a> <a href="https://github.com/DmitruNS/shopify-scripttag-check">shopify-scripttag-check</a> <a href="https://github.com/DmitruNS/lemonsqueezy-export">lemonsqueezy-export</a></div></div>
 <section><div class="wrap">
 <h2>HubSpot&#x27;s deadlines in 2027</h2>
-<ul class="dl"><li><span class="d">February 1, 2027</span><div><h3>Design manager serverless functions</h3><p>Functions in the design manager stop running; requests to /_hcms/api/ fail. HubSpot can&#x27;t migrate them for you. <a href="https://developers.hubspot.com/changelog/sunsetting-design-manager-serverless-functions-and-older-node.js-runtimes-for-custom-code-actions">HubSpot&#x27;s page</a></p></div></li><li><span class="d">February 16, 2027</span><div><h3>OAuth v1 token endpoints</h3><p>POST /oauth/v1/token, GET /oauth/v1/access-tokens/{token} and GET and DELETE /oauth/v1/refresh-tokens/{token} start returning errors. The official SDKs still call them, so an app on the latest SDK breaks too. <a href="https://developers.hubspot.com/docs/api-reference/legacy/authentication/oauth-tokens/v1/migration-guide">HubSpot&#x27;s page</a></p></div></li><li><span class="d">March 2027</span><div><h3>Projects platformVersion 2025.2</h3><p>Support ends for developer projects on 2025.2. HubSpot gives only the month, not the day. <a href="https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when">HubSpot&#x27;s page</a></p></div></li><li><span class="d">March 30, 2027</span><div><h3>v4 APIs</h3><p>Support ends for /crm/v4/ and /automation/v4/. Calls may keep working for a while, but HubSpot no longer fixes them. <a href="https://developers.hubspot.com/changelog/deprecating-support-for-hubspot-v4-apis">HubSpot&#x27;s page</a></p></div></li><li><span class="d">September 2027</span><div><h3>v1-v3 APIs and legacy apps</h3><p>Support ends for every v1, v2 and v3 API, legacy public apps and legacy private apps. HubSpot gives only the month, not the day. <a href="https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when">HubSpot&#x27;s page</a></p></div></li></ul>
+<ul class="dl"><li><span class="d">February 1, 2027</span><div><h3>Design manager serverless functions</h3><p>Functions in the design manager stop running; requests to /_hcms/api/ fail. HubSpot can&#x27;t migrate them for you. <a href="https://developers.hubspot.com/changelog/sunsetting-design-manager-serverless-functions-and-older-node.js-runtimes-for-custom-code-actions">HubSpot&#x27;s page</a></p></div></li><li><span class="d">February 16, 2027</span><div><h3>OAuth v1 token endpoints</h3><p>POST /oauth/v1/token, GET /oauth/v1/access-tokens/{token} and GET and DELETE /oauth/v1/refresh-tokens/{token} start returning errors. The official SDKs' default OAuth clients still call them, so updating the SDK alone doesn't fix it. <a href="/hubspot/oauth-v1-token/">What to change</a> &middot; <a href="https://developers.hubspot.com/docs/api-reference/legacy/authentication/oauth-tokens/v1/migration-guide">HubSpot&#x27;s page</a></p></div></li><li><span class="d">March 2027</span><div><h3>Projects platformVersion 2025.2</h3><p>Support ends for developer projects on 2025.2. HubSpot gives only the month, not the day. <a href="https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when">HubSpot&#x27;s page</a></p></div></li><li><span class="d">March 30, 2027</span><div><h3>v4 APIs</h3><p>Support ends for /crm/v4/ and /automation/v4/. Calls may keep working for a while, but HubSpot no longer fixes them. <a href="https://developers.hubspot.com/changelog/deprecating-support-for-hubspot-v4-apis">HubSpot&#x27;s page</a></p></div></li><li><span class="d">September 2027</span><div><h3>v1-v3 APIs and legacy apps</h3><p>Support ends for every v1, v2 and v3 API, legacy public apps and legacy private apps. HubSpot gives only the month, not the day. <a href="https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when">HubSpot&#x27;s page</a></p></div></li></ul>
 </div></section>
 <section class="alt"><div class="wrap">
 <h2>Pick what you need</h2>
@@ -174,8 +174,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
   crm-sync/src/auth.ts:15:18  oauth access token get (SDK)
     -&gt;  POST /oauth/2026-03/token/introspect
       note: the latest release, 14.1.3 (npm, 2026-11-02), still sends this call to
-            /oauth/v1/access-tokens/{token}; updating the SDK does not fix it today,
-            call the new endpoint directly</code></pre><pre class="narrow"><code>  crm-sync/src/auth.ts:6:50
+            /oauth/v1/access-tokens/{token}; updating the SDK does not fix it today:
+            switch to the SDK's oauth.v3.advancedApi client or call the new endpoint
+            directly</code></pre><pre class="narrow"><code>  crm-sync/src/auth.ts:6:50
     /oauth/v1/token
     -&gt;  POST /oauth/2026-03/token
       note: send every parameter as a
@@ -190,8 +191,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--ink)
             this call to
             /oauth/v1/access-tokens/{token};
             updating the SDK does not fix
-            it today, call the new
-            endpoint directly</code></pre>
+            it today: switch to the SDK's
+            oauth.v3.advancedApi client or
+            call the new endpoint directly</code></pre>
 <p class="cap">Run on December 30, 2026 against the example folder in the scanner&#x27;s repository, not against a customer&#x27;s code.</p></div>
 <div class="free"><p>The scanner is free, MIT license: <a href="https://github.com/DmitruNS/hubspot-2027-check">hubspot-2027-check on GitHub</a>. It can&#x27;t see calls built at runtime or Node.js 20 custom code actions in workflows.</p><a class="btn" href="/go/hubspot/site/">Order the audit ($49)</a></div>
 </div></section>
